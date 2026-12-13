@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none';">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>定期総会 出欠確認（デモ版）</title>
+    <style>
+        /* 全体の基本設定（シニア向けに見やすく大きく） */
+        body {
+            font-family: sans-serif; /* エラー回避のためシンプルな指定に変更 */
+            background-color: #f4f7f6;
+            color: #333333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            font-size: 18px; 
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .info-text {
+            background-color: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .radio-label {
+            flex: 1;
+            display: block;
+            position: relative;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .radio-label input[type="radio"] {
+            display: none;
+        }
+
+        /* 選択された時のスタイル（モダンブラウザ対応用に入替） */
+        .radio-label-active {
+            background-color: #e8f8f5 !important;
+            border-color: #2ecc71 !important;
+            color: #27ae60 !important;
+        }
+
+        .proxy-section {
+            background: #fdf2e9;
+            border: 2px dashed #e67e22;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .proxy-title {
+            color: #d35400;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 19px;
+            text-align: center;
+        }
+
+        .proxy-text {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #5d4037;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #e65100;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>定期総会 出欠確認（デモ版）</h1>
+    <div class="subtitle">操作体験用サンプル・正式な出欠確認ではありません。実際の個人情報は入力しないでください。</div>
+
+   <div class="info-text">
+    出欠確認フォームの操作体験へようこそ！<br>
+    架空の会員番号と氏名を入力して、
+    出席・欠席を選択してみましょう。<br>
+    <strong>※入力内容は送信・保存されません。</strong>
+    </div>
+
+        <form id="assemblyForm" autocomplete="off" onsubmit="event.preventDefault(); alert('デモ版です。回答は送信・保存されません。'); return false;"></form>
+        
+        <div class="form-group">
+            <label for="member-id">会員番号</label>
+            <input type="text" id="member-id" name="member_id" placeholder="例：12345" required>
+        </div>
+
+        <div class="form-group">
+            <label for="member-name">お名前（氏名）</label>
+            <input type="text" id="member-name" name="member_name" placeholder="例：高橋 太郎" required>
+        </div>
+
+        <div class="form-group">
+            <label>総会への出欠</label>
+            <div class="radio-group">
+                <label class="radio-label radio-label-active" id="label-present">
+                    <input type="radio" name="attendance" value="出席" checked onclick="toggleProxy(false)"> 出席する
+                </label>
+                <label class="radio-label" id="label-absent">
+                    <input type="radio" name="attendance" value="欠席" onclick="toggleProxy(true)"> 欠席する
+                </label>
+            </div>
+        </div>
+
+        <div class="proxy-section" id="proxySection" style="display: none;">
+            <div class="proxy-title">【 委 任 状 】</div>
+            <div class="proxy-text">
+                私は、都合により定期総会を欠席いたしますので、総会における一切の議決権を<strong>「議長」</strong>に委任いたします。
+            </div>
+            
+            <div class="form-group">
+                <label for="proxy-name">委任者氏名</label>
+                <input type="text" id="proxy-name" name="proxy_name" placeholder="上記のお名前と同じで構いません">
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="seal-check" name="seal_check" value="捺印同意">
+                <span><strong>【捺印】</strong> 上記内容を確認し、氏名・捺印に代えて同意します。</span>
+            </label>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="if(document.getElementById('assemblyForm').reportValidity()){alert('デモ版です。回答は送信・保存されません。');}">回答を確認する（デモ）</button>
+
+    </form>
+</div>
+
+<script>
+    function toggleProxy(isAbsent) {
+        const proxySection = document.getElementById('proxySection');
+        const proxyName = document.getElementById('proxy-name');
+        const labelPresent = document.getElementById('label-present');
+        const labelAbsent = document.getElementById('label-absent');
+        
+        if (isAbsent) {
+            proxySection.style.display = 'block';
+            proxyName.required = true;
+            document.getElementById('seal-check').required = true;
+            labelAbsent.classList.add('radio-label-active');
+            labelPresent.classList.remove('radio-label-active');
+        } else {
+            proxySection.style.display = 'none';
+            proxyName.required = false;
+            document.getElementById('seal-check').required = false;
+            proxyName.value = '';
+            labelPresent.classList.add('radio-label-active');
+            labelAbsent.classList.remove('radio-label-active');
+            document.getElementById('seal-check').checked = false;
+        }
+    }
+</script>
+
+</body>
+</html>
